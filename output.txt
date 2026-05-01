@@ -1,0 +1,130 @@
+================================================================
+  Swift-Load Logistics - DSA Final Assignment
+  Unit 19: Data Structures & Algorithms
+================================================================
+
+=== T1: Insert valid goods ===
+[OK] Inserted: ID 50 (Laptop)
+
+=== T2: Insert multiple goods (triggers AVL rotations) ===
+[OK] Inserted: ID 30 (Rice Bag)
+[OK] Inserted: ID 20 (Medicine Box)
+[OK] Inserted: ID 40 (Chair)
+[OK] Inserted: ID 10 (Bread Crate)
+[OK] Inserted: ID 60 (Monitor)
+[OK] Inserted: ID 70 (Printer)
+[OK] Inserted: ID 25 (Bandage Pack)
+
+=== T3: Search existing item (ID 40) ===
+[Found]   ID: 40 | Name: Chair | Type: Furniture | Weight: 12 kg
+
+=== T4: Search non-existing item (ID 999) ===
+[Not Found] Goods item with ID 999 does not exist.
+
+=== T5: Insert invalid goods (error handling) ===
+[Error] Invalid goods entry rejected: ID must be positive (got -5).
+[Error] Invalid goods entry rejected: Name cannot be empty.
+[Error] Invalid goods entry rejected: Type cannot be empty.
+[Error] Invalid goods entry rejected: Weight must be positive (got -3).
+
+=== T6: Insert duplicate ID ===
+[Error] Duplicate ID 50 rejected.
+
+=== T7: Display inventory (ascending ID order) ===
+  --- Inventory (in-order by ID) ---
+  ID: 10 | Name: Bread Crate | Type: Food | Weight: 8 kg
+  ID: 20 | Name: Medicine Box | Type: Medical | Weight: 5 kg
+  ID: 25 | Name: Bandage Pack | Type: Medical | Weight: 1.2 kg
+  ID: 30 | Name: Rice Bag | Type: Food | Weight: 25 kg
+  ID: 40 | Name: Chair | Type: Furniture | Weight: 12 kg
+  ID: 50 | Name: Laptop | Type: Electronics | Weight: 2.5 kg
+  ID: 60 | Name: Monitor | Type: Electronics | Weight: 6.5 kg
+  ID: 70 | Name: Printer | Type: Electronics | Weight: 9 kg
+
+=== T8: AVL search vs linear search timing ===
+  --- Small Dataset (n = 8) ---
+  AVL search time    : 0 microseconds
+  Linear search time : 0 microseconds
+
+  --- Large Dataset (n = 10000) ---
+  Generating dataset...
+  AVL tree search time  : 0 microseconds
+  Linear search time    : 68 microseconds
+  AVL is O(log n), linear is O(n).
+
+================================================================
+  FIFO QUEUE: Truck Loading Bay
+================================================================
+  enqueue(T101) -> Queue: T101
+  enqueue(T102) -> Queue: T101 -> T102
+  enqueue(T103) -> Queue: T101 -> T102 -> T103
+  dequeue() -> T101 enters loading bay. Queue: T102 -> T103
+  enqueue(T104) -> Queue: T102 -> T103 -> T104
+  dequeue() -> T102 enters loading bay. Queue: T103 -> T104
+
+================================================================
+  STACK: LIFO Cargo Loading
+================================================================
+  push(Box A) onto stack. Top = Box A
+  push(Box B) onto stack. Top = Box B
+  push(Box C) onto stack. Top = Box C
+  peek() -> top item: Box C
+  Stack (top to bottom): Box C | Box B | Box A
+  pop() -> removed Box C from stack.
+  Stack (top to bottom): Box B | Box A
+  push(Item1) onto stack. Top = Item1
+  push(Item2) onto stack. Top = Item2
+[Error] Stack overflow: cannot push Item3 (overflow).
+[Error] Stack underflow: stack is empty.
+[Error] Stack is empty, cannot peek.
+
+================================================================
+  SORTING: 12 Cargo Weights (Descending)
+================================================================
+  Original : 42, 15, 78, 23, 56, 90, 11, 67, 34, 85, 29, 50
+  Bubble   : 90, 85, 78, 67, 56, 50, 42, 34, 29, 23, 15, 11
+  Bubble Sort time: 0 microseconds
+  QuickSort: 90, 85, 78, 67, 56, 50, 42, 34, 29, 23, 15, 11
+  QuickSort time  : 0 microseconds
+
+================================================================
+  ROUTING ALGORITHMS: Delivery Route W -> D
+================================================================
+  Graph edges: W-A=4, W-B=2, A-B=1, A-C=3, A-D=10,
+               B-C=7, B-D=8, C-D=2
+
+  Dijkstra from W to D:
+  Step    Visited     Distances
+  1       W           A=inf B=inf C=inf D=inf W=0 
+  2       B           A=4 B=2 C=inf D=inf W=0 
+  3       A           A=3 B=2 C=9 D=10 W=0 
+  4       C           A=3 B=2 C=6 D=10 W=0 
+  5       D           A=3 B=2 C=6 D=8 W=0 
+  Shortest path: W -> B -> A -> C -> D | Total cost: 8
+
+  A* from W to D:
+  Step  Node      f=g+h
+  1     W         f=6 (g=0+h=6)
+  2     B         f=7 (g=2+h=5)
+  3     A         f=7 (g=3+h=4)
+  4     A         f=8 (g=3+h=4)
+  5     C         f=8 (g=6+h=2)
+  6     D         f=8 (g=8+h=0)
+  A* path: W -> B -> A -> C -> D | Total cost: 8
+
+================================================================
+  BIG-O COMPLEXITY SUMMARY
+================================================================
+  Operation             | Complexity
+  ----------------------|------------------
+  Queue enqueue/dequeue | O(1)
+  Stack push/pop        | O(1)
+  Bubble Sort           | O(n^2)
+  QuickSort (avg)       | O(n log n)
+  Linear search         | O(n)
+  AVL search/insert     | O(log n)
+  Dijkstra (PQ)         | O((V+E) log V)
+
+================================================================
+  All tests complete. See output above for results.
+================================================================
